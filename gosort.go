@@ -3,9 +3,12 @@
 // CHATGPT CHAT: https://chatgpt.com/share/6b2018bf-8ba4-83ed-8735-71e45e6c4598
 package main
 import (
+    "fmt"
     "math"
+    "strconv"
+    "strings"
     "sync"
-)
+) //for imports, I asked AI what to import.
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -103,6 +106,20 @@ func ConcurrentSort(nums []int) []int {
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+    var numbers []int
+    lines := strings.Split(text, "\n")
+    for i, line := range lines {
+        line = strings.TrimSpace(line)
+        if line == "" {
+			continue
+
+
+        }
+        num, err := strconv.Atoi(line)
+        if err != nil {
+            return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+        }
+        numbers = append(numbers, num)
+    }
+    return numbers, nil
 }
