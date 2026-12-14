@@ -1,13 +1,14 @@
-// Name Surname StudentID
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Yusif Musayev 251ADB135
+// Resources used: ChatGPT, https://go.dev/ , https://www.w3schools.com/go/ , https://www.geeksforgeeks.org/go-language/go-programming-language-introduction/
 
 package main
+import "math"
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Yusif"
+	StudentSurname = "Musayev"
+	StudentID      = "251ADB135"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -16,10 +17,13 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
-}
+    k := int(math.Ceil( math.Sqrt( float64(n) ) ))
+    if k<4 {
+      return 4
+      }
 
+    	return k
+}
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
