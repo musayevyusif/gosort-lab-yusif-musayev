@@ -63,8 +63,12 @@ result = append(result, b[j:]...)
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+    var result []int
+    for _, chunk := range chunks{
+        result = MergeTwo(result,chunk)
+    } //with HELP OF CHATGPT
+
+    return result
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
