@@ -1,6 +1,6 @@
 // Yusif Musayev 251ADB135
 // Resources used: ChatGPT, https://go.dev/ , https://www.w3schools.com/go/ , https://www.geeksforgeeks.org/go-language/go-programming-language-introduction/
-
+// CHATGPT CHAT: https://chatgpt.com/share/6b2018bf-8ba4-83ed-8735-71e45e6c4598
 package main
 import (
     "math"
@@ -92,8 +92,12 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+    numsCopy := make([]int, len(nums))
+    copy(numsCopy, nums)
+    k := ChunkCount(len(numsCopy))
+    chunks := SplitChunks(numsCopy,k)
+    SortChunks(chunks, SortChunk)
+    return MergeAll(chunks)
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
